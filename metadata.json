@@ -1,0 +1,6 @@
+{
+  "name": "Physical AI | Veract",
+  "description": "Explore Veract's approach to Physical AI, building on machine vision and intelligent visual inspection towards emerging opportunities in robotic and industrial automation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
