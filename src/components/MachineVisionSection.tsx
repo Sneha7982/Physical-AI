@@ -1,17 +1,18 @@
-import { useState } from 'react';
-import { motion } from 'motion/react';
 import {
   MACHINE_VISION_AREAS,
   VISION_PIPELINE_STAGES,
 } from '../data/physicalAiContent';
 import { SafeImage } from './SafeImage';
+import { SectionHeaderGroup, SectionHeaderItem } from './SectionHeaderMotion';
+
+const CARD_IMAGE_POSITION: Record<string, string> = {
+  'visual-perception': 'object-center',
+  'defect-recognition': 'object-center',
+  'intelligent-analysis': 'object-[68%_50%]',
+  'quality-insights': 'object-[34%_48%]',
+};
 
 export function MachineVisionSection() {
-  const [selectedAreaId, setSelectedAreaId] = useState(MACHINE_VISION_AREAS[0].id);
-
-  const selectedArea =
-    MACHINE_VISION_AREAS.find((item) => item.id === selectedAreaId) || MACHINE_VISION_AREAS[0];
-
   return (
     <section
       id="machine-vision"
@@ -25,129 +26,93 @@ export function MachineVisionSection() {
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.55 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16"
-        >
+        <SectionHeaderGroup className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
           <div className="lg:col-span-7">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#7EB0FF] uppercase mb-4">
-              02 · Machine Vision Foundation
-            </p>
-            <h2 className="font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
-              Intelligence Begins with{' '}
-              <span className="text-[#4285F4]">Sight.</span>
-            </h2>
+            <SectionHeaderItem>
+              <p className="text-xs font-medium tracking-[0.18em] text-[#7EB0FF] uppercase mb-4">
+                02 · Machine Vision Foundation
+              </p>
+            </SectionHeaderItem>
+            <SectionHeaderItem>
+              <h2 className="font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white">
+                Intelligence Begins with{' '}
+                <span className="text-[#4285F4]">Sight.</span>
+              </h2>
+            </SectionHeaderItem>
           </div>
 
-          <div className="lg:col-span-5">
+          <SectionHeaderItem className="lg:col-span-5">
             <p className="text-[16px] leading-[1.7] text-white/72">
               Our foundation in Physical AI begins with machine vision. By combining visual data
               with artificial intelligence, we enable systems to recognise patterns, identify
               abnormalities and support more consistent industrial inspections.
             </p>
-          </div>
-        </motion.div>
+          </SectionHeaderItem>
+        </SectionHeaderGroup>
 
-        {/* Image-Driven Spotlight + 4 Technology Areas */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch mb-16">
-          {/* Dominant Industrial Visual Frame */}
-          <div className="lg:col-span-7 flex flex-col">
-            <div className="relative flex-1 min-h-[360px] sm:min-h-[460px] rounded-3xl overflow-hidden border border-white/12 bg-[#0E1118]">
-              <SafeImage
-                src={selectedArea.image}
-                alt={selectedArea.imageAlt}
-                className="w-full h-full object-cover transition-transform duration-700"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#08090F] via-[#08090F]/35 to-transparent"
-              />
+        {/* Four-Column Image-Led Editorial Grid */}
+        <div
+          data-testid="machine-vision-cards"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-7 gap-y-11 xl:gap-x-8 mb-20"
+        >
+          {MACHINE_VISION_AREAS.map((area) => {
+            const imagePosClass = CARD_IMAGE_POSITION[area.id] ?? 'object-center';
 
-              {/* Subtle technical optical framing reticles */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-5 left-5 w-7 h-7 border-t-2 border-l-2 border-[#4285F4]/80"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-5 right-5 w-7 h-7 border-t-2 border-r-2 border-[#4285F4]/80"
-              />
-
-              <div className="absolute bottom-6 inset-x-6 sm:inset-x-8">
-                <div className="flex items-center gap-2.5 text-xs text-[#8BB6FF] font-mono mb-2">
-                  <span>{selectedArea.index}</span>
-                  <span aria-hidden="true">/</span>
-                  <span>{selectedArea.focusArea}</span>
+            return (
+              <article
+                key={area.id}
+                data-testid={`vision-card-${area.id}`}
+                className="group flex flex-col text-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1"
+              >
+                {/* Top Industrial Image */}
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#10131A] ring-1 ring-inset ring-white/[0.08] mb-5">
+                  <SafeImage
+                    src={area.image}
+                    alt={area.imageAlt}
+                    className={`h-full w-full object-cover ${imagePosClass} transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]`}
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080808]/35 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-60"
+                  />
                 </div>
-                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-white mb-2">
-                  {selectedArea.title}
-                </h3>
-                <p className="text-sm sm:text-base text-white/78 max-w-[54ch] leading-relaxed">
-                  {selectedArea.description}
-                </p>
-              </div>
-            </div>
-          </div>
 
-          {/* 4 Machine Vision Technology Areas */}
-          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
-            {MACHINE_VISION_AREAS.map((area) => {
-              const isSelected = area.id === selectedAreaId;
-              return (
-                <button
-                  key={area.id}
-                  type="button"
-                  onClick={() => setSelectedAreaId(area.id)}
-                  aria-pressed={isSelected}
-                  className={`text-left rounded-2xl p-5 sm:p-6 border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4285F4] ${
-                    isSelected
-                      ? 'bg-[#111728] border-[#4285F4]/60'
-                      : 'bg-[#0E1016] border-white/10 hover:border-white/22 hover:bg-[#131620]'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-3 mb-2">
-                    <div className="flex items-baseline gap-3">
-                      <span
-                        className={`font-mono text-xs tabular-nums ${
-                          isSelected ? 'text-[#4285F4]' : 'text-white/45'
-                        }`}
-                      >
-                        {area.index}
-                      </span>
-                      <h3 className="font-display text-lg font-semibold text-white">
-                        {area.title}
-                      </h3>
-                    </div>
-                    <span className="text-xs text-white/45">{area.focusArea}</span>
-                  </div>
-                  <p className="text-sm leading-relaxed text-white/68 pl-7">
-                    {area.description}
-                  </p>
-                </button>
-              );
-            })}
-          </div>
+                {/* Topic Title */}
+                <h3 className="font-display text-[1.22rem] sm:text-[1.28rem] font-semibold leading-[1.28] tracking-[-0.015em] text-white transition-colors duration-300 group-hover:text-[#7EB0FF] mb-2.5">
+                  {area.title}
+                </h3>
+
+                {/* Topic Description */}
+                <p className="text-[14.5px] leading-[1.68] text-white/66">
+                  {area.description}
+                </p>
+              </article>
+            );
+          })}
         </div>
 
         {/* Deep Learning Visual Inspection Lifecycle Strip */}
         <div className="rounded-3xl border border-white/10 bg-[#0D1017] p-6 sm:p-8 lg:p-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-8 border-b border-white/10">
+          <SectionHeaderGroup className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-8 border-b border-white/10">
             <div>
-              <p className="text-xs font-mono text-[#7EB0FF] mb-2">
-                Industrial Machine Vision Architecture
-              </p>
-              <h3 className="font-display text-xl sm:text-2xl font-semibold text-white">
-                From Production Data to Automated Quality Control
-              </h3>
+              <SectionHeaderItem>
+                <p className="text-xs font-mono text-[#7EB0FF] mb-2">
+                  Industrial Machine Vision Architecture
+                </p>
+              </SectionHeaderItem>
+              <SectionHeaderItem>
+                <h3 className="font-display text-xl sm:text-2xl font-semibold text-white">
+                  From Production Data to Automated Quality Control
+                </h3>
+              </SectionHeaderItem>
             </div>
-            <p className="text-sm text-white/62 max-w-[44ch]">
-              Deep learning models trained on production-specific imagery integrate directly with
-              camera hardware and shop-floor quality systems.
-            </p>
-          </div>
+            <SectionHeaderItem>
+              <p className="text-sm text-white/62 max-w-[44ch]">
+                Deep learning models trained on production-specific imagery integrate directly with
+                camera hardware and shop-floor quality systems.
+              </p>
+            </SectionHeaderItem>
+          </SectionHeaderGroup>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {VISION_PIPELINE_STAGES.map((stage) => (

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Eye, ScanSearch } from 'lucide-react';
-import { motion } from 'motion/react';
 import {
   CASE_STUDY_OUTCOMES,
   IMAGES,
@@ -10,6 +9,7 @@ import {
 } from '../data/physicalAiContent';
 import { filterDefectRegions } from '../utils/physicalAiState';
 import { SafeImage } from './SafeImage';
+import { SectionHeaderGroup, SectionHeaderItem } from './SectionHeaderMotion';
 
 type InspectionMode = 'original' | 'ai';
 
@@ -35,30 +35,28 @@ export function CaseStudyDemoSection() {
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
         {/* Editorial Heading & Case Study Context */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.55 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12"
-        >
+        <SectionHeaderGroup className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
           <div className="lg:col-span-6">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#4285F4] uppercase mb-4">
-              03 · Demonstrated Experience · Visual Inspection AI
-            </p>
-            <h2 className="font-display text-[clamp(2.1rem,3.7vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#0D0D0D]">
-              Precision You Can See.
-            </h2>
+            <SectionHeaderItem>
+              <p className="text-xs font-medium tracking-[0.18em] text-[#4285F4] uppercase mb-4">
+                03 · Demonstrated Experience · Visual Inspection AI
+              </p>
+            </SectionHeaderItem>
+            <SectionHeaderItem>
+              <h2 className="font-display text-[clamp(2.1rem,3.7vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#0D0D0D]">
+                Precision You Can See.
+              </h2>
+            </SectionHeaderItem>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col items-start lg:items-end justify-between gap-4">
+          <SectionHeaderItem className="lg:col-span-6 flex flex-col items-start lg:items-end justify-between gap-4">
             <p className="text-[16px] leading-[1.7] text-[#3A4150] max-w-[54ch] lg:text-right">
               An AI-powered machine vision system developed to inspect sheet metal components,
               improve defect identification and support quality assessment in high-volume
               manufacturing environments.
             </p>
-          </div>
-        </motion.div>
+          </SectionHeaderItem>
+        </SectionHeaderGroup>
 
         {/* Interactive Inspection Demonstration Console */}
         <div

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
 import { ROBOTICS_SCENARIO_STEPS } from '../data/physicalAiContent';
 import { VisionToRobotics3DScene } from './VisionToRobotics3DScene';
+import { SectionHeaderGroup, SectionHeaderItem } from './SectionHeaderMotion';
 
 export function VisionRoboticsSection() {
   const [activeStep, setActiveStep] = useState(0);
@@ -33,30 +33,28 @@ export function VisionRoboticsSection() {
     >
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
         {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.55 }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14"
-        >
+        <SectionHeaderGroup className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
           <div className="lg:col-span-7">
-            <p className="text-xs font-medium tracking-[0.18em] text-[#4285F4] uppercase mb-4">
-              05 · Vision-to-Robotics Concept · Future Integration Possibility
-            </p>
-            <h2 className="font-display text-[clamp(2.1rem,3.7vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#0D0D0D]">
-              When Machines See, They Can Do More.
-            </h2>
+            <SectionHeaderItem>
+              <p className="text-xs font-medium tracking-[0.18em] text-[#4285F4] uppercase mb-4">
+                05 · Vision-to-Robotics Concept · Future Integration Possibility
+              </p>
+            </SectionHeaderItem>
+            <SectionHeaderItem>
+              <h2 className="font-display text-[clamp(2.1rem,3.7vw,3.25rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-[#0D0D0D]">
+                When Machines See, They Can Do More.
+              </h2>
+            </SectionHeaderItem>
           </div>
 
-          <div className="lg:col-span-5">
+          <SectionHeaderItem className="lg:col-span-5">
             <p className="text-[16px] leading-[1.7] text-[#3A4150]">
               Combining machine vision with robotic systems creates opportunities for machines to
               identify objects, understand their position and respond through precise physical
               movements.
             </p>
-          </div>
-        </motion.div>
+          </SectionHeaderItem>
+        </SectionHeaderGroup>
 
         {/* Interactive 3D Scenario + 4-Step Sequence */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
@@ -84,7 +82,7 @@ export function VisionRoboticsSection() {
                   >
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <span
-                        className={`font-mono text-xs tabular-nums ${
+                        className={`font-mono text-xs tabular-nums whitespace-nowrap shrink-0 ${
                           isSelected ? 'text-[#7EB0FF]' : 'text-[#4285F4]'
                         }`}
                       >
@@ -126,12 +124,7 @@ export function VisionRoboticsSection() {
           {/* Live Interactive Three.js 3D Point Cloud & Pick-and-Place Canvas */}
           <div className="lg:col-span-7 flex flex-col">
             <div className="relative flex-1 min-h-[420px] sm:min-h-[540px] rounded-3xl overflow-hidden border border-black/12 bg-[#090D16] shadow-[0_24px_65px_rgba(13,18,32,0.16)]">
-              <VisionToRobotics3DScene
-                activeStep={activeStep}
-                autoPlay={autoPlay}
-                onToggleAutoPlay={() => setAutoPlay((prev) => !prev)}
-                onSelectStep={handleSelectStep}
-              />
+              <VisionToRobotics3DScene activeStep={activeStep} />
             </div>
           </div>
         </div>

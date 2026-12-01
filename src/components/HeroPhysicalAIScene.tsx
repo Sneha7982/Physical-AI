@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { ChevronDown, ChevronUp, RotateCcw, ScanLine, Play, Pause } from 'lucide-react';
+import { ChevronDown, ChevronUp, ScanLine } from 'lucide-react';
 import {
   buildIndustrialRobotArm,
   buildStampedMetalComponent,
@@ -22,13 +22,9 @@ const PRESET_VIEWS: Record<CameraPreset, { pos: [number, number, number]; target
 
 export function HeroPhysicalAIScene() {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [scanActive, setScanActive] = useState(true);
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('overview');
   const [dockExpanded, setDockExpanded] = useState(true);
   const [webglError, setWebglError] = useState(false);
-
-  const scanActiveRef = useRef(scanActive);
-  scanActiveRef.current = scanActive;
 
   const presetRef = useRef<CameraPreset | null>(null);
   const requestRenderRef = useRef<(() => void) | null>(null);
@@ -245,7 +241,7 @@ export function HeroPhysicalAIScene() {
     }
 
     const updateScene = (dt: number) => {
-      if (scanActiveRef.current && !prefersReducedMotion) {
+      if (!prefersReducedMotion) {
         elapsed += dt;
       }
 
@@ -263,17 +259,14 @@ export function HeroPhysicalAIScene() {
 
       const scanZ = Math.sin(elapsed * 1.65) * 0.44;
       cameraRig.scanPlane.position.z = scanZ;
-      cameraRig.scanCone.visible = scanActiveRef.current;
-      cameraRig.scanPlane.visible = scanActiveRef.current;
 
       const boxMat = workpiece.detectionBox.material as THREE.LineBasicMaterial;
-      boxMat.opacity = scanActiveRef.current ? 0.65 + Math.sin(elapsed * 2.4) * 0.25 : 0.3;
+      boxMat.opacity = 0.65 + Math.sin(elapsed * 2.4) * 0.25;
 
       for (let i = 0; i < pulses.length; i++) {
         const u = (elapsed * 0.28 + i / pulses.length) % 1;
         linkCurve.getPointAt(u, _pulsePoint);
         pulses[i].position.copy(_pulsePoint);
-        pulses[i].visible = scanActiveRef.current;
       }
 
       if (presetRef.current) {
@@ -415,7 +408,6 @@ export function HeroPhysicalAIScene() {
   return (
     <div
       data-testid="hero-3d-viewport"
-      data-scan-active={scanActive ? 'true' : 'false'}
       data-camera-preset={cameraPreset}
       className="relative w-full h-full overflow-hidden bg-[#0B1120]"
     >
@@ -428,13 +420,13 @@ export function HeroPhysicalAIScene() {
         <span>Conceptual Physical AI scene · Drag to orbit</span>
       </div>
 
-      {/* Collapsible compact single-row bottom control dock (solid rgba surface, no backdrop-filter over WebGL) */}
-      <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center max-w-[96%]">
+      {/* Collapsible wide single-row bottom control dock (solid rgba surface, no backdrop-filter over WebGL) */}
+      <div className="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center w-[min(92%,460px)]">
         <button
           type="button"
           onClick={() => setDockExpanded((prev) => !prev)}
           aria-expanded={dockExpanded}
-          className="inline-flex items-center gap-1.5 rounded-t-xl bg-[#0E1320]/96 border border-b-0 border-white/14 px-3 py-1 text-[11px] font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-t-xl bg-[#0E1320]/96 border border-b-0 border-white/14 px-3.5 py-1 text-[11px] font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap cursor-pointer"
         >
           {dockExpanded ? (
             <>
@@ -450,13 +442,13 @@ export function HeroPhysicalAIScene() {
         </button>
 
         {dockExpanded && (
-          <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 rounded-2xl bg-[#0D121E]/96 border border-white/14 px-2 py-1.5 shadow-2xl">
+          <div className="flex flex-nowrap items-center justify-between gap-2 w-full rounded-2xl bg-[#0D121E]/96 border border-white/14 px-3 py-2 shadow-2xl">
             {(['overview', 'vision', 'gripper'] as const).map((preset) => (
               <button
                 key={preset}
                 type="button"
                 onClick={() => handlePresetChange(preset)}
-                className={`px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`flex-1 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-center transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   cameraPreset === preset
                     ? 'bg-[#4285F4] text-white'
                     : 'bg-white/[0.05] text-white/75 hover:text-white hover:bg-white/[0.1]'
@@ -469,36 +461,6 @@ export function HeroPhysicalAIScene() {
                     : 'Arm'}
               </button>
             ))}
-
-            <span aria-hidden="true" className="hidden sm:block w-px h-4 bg-white/15 mx-0.5" />
-
-            <button
-              type="button"
-              onClick={() => setScanActive((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/[0.05] text-white/85 hover:text-white hover:bg-white/[0.1] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              {scanActive ? (
-                <>
-                  <Pause className="w-3.5 h-3.5 text-[#4285F4]" aria-hidden="true" />
-                  Pause
-                </>
-              ) : (
-                <>
-                  <Play className="w-3.5 h-3.5 text-[#4285F4]" aria-hidden="true" />
-                  Scan
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => handlePresetChange('overview')}
-              aria-label="Reset 3D camera view"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-white/[0.05] text-white/75 hover:text-white hover:bg-white/[0.1] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              Reset
-            </button>
           </div>
         )}
       </div>

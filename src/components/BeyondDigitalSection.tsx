@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { BEYOND_DIGITAL_STATES, IMAGES, type VisualStateStep } from '../data/physicalAiContent';
 import { SafeImage } from './SafeImage';
+import { SectionHeaderGroup, SectionHeaderItem } from './SectionHeaderMotion';
 
 export function BeyondDigitalSection() {
   const [activeState, setActiveState] = useState<VisualStateStep['id']>('understanding');
@@ -42,26 +43,26 @@ export function BeyondDigitalSection() {
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-stretch">
           {/* Editorial Narrative & State Selector */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col justify-between"
-          >
-            <div>
-              <p className="text-xs font-medium tracking-[0.18em] text-[#4285F4] uppercase mb-4">
-                01 · Conceptual Shift
-              </p>
-              <h2 className="font-display text-[clamp(2rem,3.4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#0D0D0D] mb-6">
-                Beyond Digital Intelligence.
-              </h2>
-              <p className="text-[16px] leading-[1.7] text-[#3A4150] mb-10 max-w-[46ch]">
-                Physical AI brings artificial intelligence into real-world environments. By
-                combining machine vision, intelligent decision-making and physical systems, it
-                opens new possibilities for how machines interact with the world around them.
-              </p>
-            </div>
+          <div className="lg:col-span-5 flex flex-col justify-between">
+            <SectionHeaderGroup>
+              <SectionHeaderItem>
+                <p className="text-xs font-medium tracking-[0.18em] text-[#4285F4] uppercase mb-4">
+                  01 · Conceptual Shift
+                </p>
+              </SectionHeaderItem>
+              <SectionHeaderItem>
+                <h2 className="font-display text-[clamp(2rem,3.4vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.02em] text-[#0D0D0D] mb-6">
+                  Beyond Digital Intelligence.
+                </h2>
+              </SectionHeaderItem>
+              <SectionHeaderItem>
+                <p className="text-[16px] leading-[1.7] text-[#3A4150] mb-10 max-w-[46ch]">
+                  Physical AI brings artificial intelligence into real-world environments. By
+                  combining machine vision, intelligent decision-making and physical systems, it
+                  opens new possibilities for how machines interact with the world around them.
+                </p>
+              </SectionHeaderItem>
+            </SectionHeaderGroup>
 
             {/* Interactive Three-State Selector (Clean editorial rows, no pill clutter) */}
             <div
@@ -119,7 +120,7 @@ export function BeyondDigitalSection() {
                 );
               })}
             </div>
-          </motion.div>
+          </div>
 
           {/* Visual Transformation Stage */}
           <motion.div

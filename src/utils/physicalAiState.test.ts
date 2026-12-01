@@ -6,8 +6,16 @@ import {
   generateSheetMetalPointCloud,
   filterDefectRegions,
   validateContactForm,
+  INITIAL_BENTO_CARD_STATE,
+  reduceBentoCardState,
+  getActiveBentoCardId,
+  resolveSelectedApplication,
+  getNextApplicationTabId,
 } from './physicalAiState';
-import { SHEET_METAL_DEFECTS } from '../data/physicalAiContent';
+import {
+  INDUSTRIAL_APPLICATIONS,
+  SHEET_METAL_DEFECTS,
+} from '../data/physicalAiContent';
 
 test('computeRobotArmPose produces bounded observation and pick-and-place poses', () => {
   const stage0 = computeRobotArmPose(0, 0);
@@ -79,4 +87,72 @@ test('computeScrollProgress clamps normalized progress across scroll states', ()
   assert.equal(computeScrollProgress(-120, 5000, 900), 0);
   assert.equal(computeScrollProgress(4800, 5000, 900), 1);
   assert.equal(computeScrollProgress(0, 800, 900), 0);
+});
+
+test('reduceBentoCardState handles hover, mouse leave restore, and touch tap toggles cleanly', () => {
+  let state = INITIAL_BENTO_CARD_STATE;
+  assert.equal(getActiveBentoCardId(state), null);
+
+  // Desktop mouse enter activates card
+  state = reduceBentoCardState(state, { type: 'mouseEnter', id: 'visual-perception' });
+  assert.equal(getActiveBentoCardId(state), 'visual-perception');
+
+  // Desktop mouse leave restores original state
+  state = reduceBentoCardState(state, { type: 'mouseLeave', id: 'visual-perception' });
+  assert.equal(getActiveBentoCardId(state), null);
+
+  // Touch tap opens a card
+  state = reduceBentoCardState(state, { type: 'tapToggle', id: 'defect-recognition' });
+  assert.equal(getActiveBentoCardId(state), 'defect-recognition');
+
+  // Tapping a different card switches cleanly
+  state = reduceBentoCardState(state, { type: 'tapToggle', id: 'quality-insights' });
+  assert.equal(getActiveBentoCardId(state), 'quality-insights');
+
+  // Tapping the same active card closes it
+  state = reduceBentoCardState(state, { type: 'tapToggle', id: 'quality-insights' });
+  assert.equal(getActiveBentoCardId(state), null);
+
+  // Mouse click while hovering + subsequent mouse leave restores resting state
+  state = reduceBentoCardState(state, { type: 'mouseEnter', id: 'intelligent-analysis' });
+  state = reduceBentoCardState(state, { type: 'tapToggle', id: 'intelligent-analysis' });
+  state = reduceBentoCardState(state, { type: 'mouseLeave', id: 'intelligent-analysis' });
+  assert.equal(getActiveBentoCardId(state), null);
+});
+
+test('resolveSelectedApplication returns matching application or falls back to Visual Inspection', () => {
+  const defaultApp = resolveSelectedApplication(INDUSTRIAL_APPLICATIONS, 'visual-inspection');
+  assert.equal(defaultApp.title, 'Visual Inspection');
+
+  const roboticsApp = resolveSelectedApplication(
+    INDUSTRIAL_APPLICATIONS,
+    'vision-guided-robotics',
+  );
+  assert.equal(roboticsApp.title, 'Vision-Guided Robotics');
+
+  const fallbackApp = resolveSelectedApplication(INDUSTRIAL_APPLICATIONS, 'unknown-id');
+  assert.equal(fallbackApp.id, 'visual-inspection');
+});
+
+test('getNextApplicationTabId wraps cleanly across next, prev, first, and last directions', () => {
+  assert.equal(
+    getNextApplicationTabId(INDUSTRIAL_APPLICATIONS, 'visual-inspection', 'next'),
+    'quality-control',
+  );
+  assert.equal(
+    getNextApplicationTabId(INDUSTRIAL_APPLICATIONS, 'visual-inspection', 'prev'),
+    'collaborative-automation',
+  );
+  assert.equal(
+    getNextApplicationTabId(INDUSTRIAL_APPLICATIONS, 'collaborative-automation', 'next'),
+    'visual-inspection',
+  );
+  assert.equal(
+    getNextApplicationTabId(INDUSTRIAL_APPLICATIONS, 'material-handling', 'first'),
+    'visual-inspection',
+  );
+  assert.equal(
+    getNextApplicationTabId(INDUSTRIAL_APPLICATIONS, 'material-handling', 'last'),
+    'collaborative-automation',
+  );
 });

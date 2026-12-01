@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { Play, Pause, RotateCcw } from 'lucide-react';
 import {
   buildIndustrialRobotArm,
   buildStampedMetalComponent,
@@ -18,9 +17,6 @@ import {
 
 interface VisionToRobotics3DSceneProps {
   activeStep: number;
-  autoPlay: boolean;
-  onToggleAutoPlay: () => void;
-  onSelectStep: (step: number) => void;
 }
 
 const STEP_CAMERA_PRESETS: Array<{ pos: [number, number, number]; target: [number, number, number] }> = [
@@ -30,20 +26,12 @@ const STEP_CAMERA_PRESETS: Array<{ pos: [number, number, number]; target: [numbe
   { pos: [3.2, 2.25, 3.35], target: [0.25, 0.72, -0.05] },
 ];
 
-export function VisionToRobotics3DScene({
-  activeStep,
-  autoPlay,
-  onToggleAutoPlay,
-  onSelectStep,
-}: VisionToRobotics3DSceneProps) {
+export function VisionToRobotics3DScene({ activeStep }: VisionToRobotics3DSceneProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
 
   const activeStepRef = useRef(activeStep);
   activeStepRef.current = activeStep;
-
-  const autoPlayRef = useRef(autoPlay);
-  autoPlayRef.current = autoPlay;
 
   const targetPresetRef = useRef<number | null>(activeStep);
 
@@ -482,43 +470,6 @@ export function VisionToRobotics3DScene({
       className="relative w-full h-full bg-[#090D16] overflow-hidden"
     >
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
-
-      {/* Compact Bottom Dock (solid rgba surface, no backdrop-filter over WebGL) */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex flex-wrap items-center justify-center gap-1.5 rounded-2xl bg-[#0D111B]/95 border border-white/14 px-3 py-2 max-w-[94%] shadow-2xl">
-        <button
-          type="button"
-          onClick={onToggleAutoPlay}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#4285F4] hover:bg-[#3373E0] text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          {autoPlay ? (
-            <>
-              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-              Pause Sequence
-            </>
-          ) : (
-            <>
-              <Play className="w-3.5 h-3.5" aria-hidden="true" />
-              Auto-Play Sequence
-            </>
-          )}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            targetPresetRef.current = activeStep;
-            onSelectStep(0);
-          }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.05] text-white/80 hover:text-white hover:bg-white/[0.1] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-        >
-          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-          Restart
-        </button>
-
-        <span className="hidden sm:inline text-[11px] text-white/55 px-2 whitespace-nowrap">
-          Conceptual 3D integration · Drag to inspect
-        </span>
-      </div>
     </div>
   );
 }

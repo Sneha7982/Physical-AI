@@ -4,6 +4,8 @@ export const IMAGES = {
   qualityLine: '/src/assets/images/quality_control_line_1795671291092.jpg',
   visionRobotics: '/src/assets/images/vision_guided_robotics_1795671293865.jpg',
   collaborativeFactory: '/src/assets/images/collaborative_factory_1795671294246.jpg',
+  defectRecognitionVertical: '/src/assets/images/defect_recognition_vertical_1796017827975.jpg',
+  qualityInsightsAnalytics: '/src/assets/images/quality_insights_analytics_1796017827592.jpg',
 } as const;
 
 export const VERACT_LINKS = {
@@ -87,8 +89,8 @@ export const MACHINE_VISION_AREAS: VisionCapability[] = [
     description:
       'Identify scratches, dents, deformations and surface abnormalities across stamped, machined, and formed metal surfaces.',
     focusArea: 'Deep learning defect identification',
-    image: IMAGES.sheetMetal,
-    imageAlt: 'Macro top-down view of a stamped sheet metal component on an inspection fixture',
+    image: IMAGES.defectRecognitionVertical,
+    imageAlt: 'Overhead vertical inspection line carrying stamped brushed steel parts beneath optical lighting',
   },
   {
     id: 'intelligent-analysis',
@@ -107,8 +109,8 @@ export const MACHINE_VISION_AREAS: VisionCapability[] = [
     description:
       'Transform inspection data into meaningful visual quality insights and shop-floor reporting for manufacturing operations.',
     focusArea: 'Automated quality intelligence',
-    image: IMAGES.collaborativeFactory,
-    imageAlt: 'Manufacturing engineer reviewing live visual inspection analytics beside an automated workcell',
+    image: IMAGES.qualityInsightsAnalytics,
+    imageAlt: 'Dark industrial workstation displaying live visual inspection heatmaps and quality trend analytics',
   },
 ];
 

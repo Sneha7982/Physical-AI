@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
 import { ECOSYSTEM_LAYERS, type EcosystemLayer } from '../data/physicalAiContent';
+import { SectionHeaderGroup, SectionHeaderItem } from './SectionHeaderMotion';
 
 export function FutureEcosystemSection() {
   const [focusedId, setFocusedId] = useState<EcosystemLayer['id']>('vision');
@@ -24,24 +24,24 @@ export function FutureEcosystemSection() {
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
         {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.55 }}
-          className="text-center max-w-[740px] mx-auto mb-16"
-        >
-          <p className="text-xs font-medium tracking-[0.18em] text-[#7EB0FF] uppercase mb-4">
-            07 · Architectural Direction
-          </p>
-          <h2 className="font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white mb-5">
-            Beyond Vision. Towards Action.
-          </h2>
-          <p className="text-[16px] leading-[1.7] text-white/70">
-            We are exploring how machine vision, artificial intelligence and connected physical
-            systems can come together to create new possibilities for industrial automation.
-          </p>
-        </motion.div>
+        <SectionHeaderGroup className="text-center max-w-[740px] mx-auto mb-16">
+          <SectionHeaderItem>
+            <p className="text-xs font-medium tracking-[0.18em] text-[#7EB0FF] uppercase mb-4">
+              07 · Architectural Direction
+            </p>
+          </SectionHeaderItem>
+          <SectionHeaderItem>
+            <h2 className="font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white mb-5">
+              Beyond Vision. Towards Action.
+            </h2>
+          </SectionHeaderItem>
+          <SectionHeaderItem>
+            <p className="text-[16px] leading-[1.7] text-white/70">
+              We are exploring how machine vision, artificial intelligence and connected physical
+              systems can come together to create new possibilities for industrial automation.
+            </p>
+          </SectionHeaderItem>
+        </SectionHeaderGroup>
 
         {/* Interactive Interconnected Layered Architecture */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">

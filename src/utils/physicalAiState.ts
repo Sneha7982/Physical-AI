@@ -271,3 +271,92 @@ export function validateContactForm(values: ContactFormValues): ContactFormError
 
   return errors;
 }
+
+export interface BentoCardInteractionState {
+  hoveredId: string | null;
+  tappedId: string | null;
+}
+
+export type BentoCardAction =
+  | { type: 'mouseEnter'; id: string }
+  | { type: 'mouseLeave'; id: string }
+  | { type: 'tapToggle'; id: string }
+  | { type: 'clearAll' };
+
+export const INITIAL_BENTO_CARD_STATE: BentoCardInteractionState = {
+  hoveredId: null,
+  tappedId: null,
+};
+
+/**
+ * Pure state machine governing desktop hover and touch/keyboard tap interactions
+ * for the Machine Vision bento grid cards.
+ * - Mouse hover reveals immediately; mouse leave always restores the resting state.
+ * - Touch/keyboard tap toggles the tapped card and dismisses any previously tapped card.
+ */
+export function reduceBentoCardState(
+  state: BentoCardInteractionState,
+  action: BentoCardAction,
+): BentoCardInteractionState {
+  switch (action.type) {
+    case 'mouseEnter':
+      return {
+        hoveredId: action.id,
+        tappedId: state.tappedId === action.id ? state.tappedId : null,
+      };
+    case 'mouseLeave':
+      return {
+        hoveredId: state.hoveredId === action.id ? null : state.hoveredId,
+        tappedId: state.tappedId === action.id ? null : state.tappedId,
+      };
+    case 'tapToggle':
+      return {
+        hoveredId: null,
+        tappedId: state.tappedId === action.id ? null : action.id,
+      };
+    case 'clearAll':
+      return INITIAL_BENTO_CARD_STATE;
+    default:
+      return state;
+  }
+}
+
+export function getActiveBentoCardId(state: BentoCardInteractionState): string | null {
+  return state.hoveredId ?? state.tappedId;
+}
+
+/**
+ * Resolves the active industrial application from a list by ID, falling back
+ * deterministically to the first entry (Visual Inspection) if not found.
+ */
+export function resolveSelectedApplication<T extends { id: string }>(
+  applications: readonly T[],
+  selectedId: string,
+): T {
+  return applications.find((item) => item.id === selectedId) ?? applications[0];
+}
+
+/**
+ * Computes the next application tab ID for keyboard navigation (next/prev/first/last)
+ * with wrap-around across the application tablist.
+ */
+export function getNextApplicationTabId<T extends { id: string }>(
+  applications: readonly T[],
+  currentId: string,
+  direction: 'next' | 'prev' | 'first' | 'last',
+): string {
+  if (applications.length === 0) {
+    return currentId;
+  }
+  if (direction === 'first') {
+    return applications[0].id;
+  }
+  if (direction === 'last') {
+    return applications[applications.length - 1].id;
+  }
+  const currentIndex = applications.findIndex((item) => item.id === currentId);
+  const safeIndex = currentIndex === -1 ? 0 : currentIndex;
+  const delta = direction === 'next' ? 1 : -1;
+  const nextIndex = (safeIndex + delta + applications.length) % applications.length;
+  return applications[nextIndex].id;
+}

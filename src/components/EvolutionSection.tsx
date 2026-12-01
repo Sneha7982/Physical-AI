@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'motion/react';
 import { EVOLUTION_STAGES } from '../data/physicalAiContent';
 import { SafeImage } from './SafeImage';
+import { SectionHeaderGroup, SectionHeaderItem } from './SectionHeaderMotion';
 
 export function EvolutionSection() {
   const [activeStage, setActiveStage] = useState(0);
@@ -18,24 +19,24 @@ export function EvolutionSection() {
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
         {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.55 }}
-          className="max-w-[740px] mb-16"
-        >
-          <p className="text-xs font-medium tracking-[0.18em] text-[#7EB0FF] uppercase mb-4">
-            04 · Signal Architecture
-          </p>
-          <h2 className="font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white mb-5">
-            From Seeing to Acting.
-          </h2>
-          <p className="text-[16px] leading-[1.7] text-white/70">
-            Physical AI connects visual capture, model inference, and physical response into a
-            continuous perception-to-action loop—building outward from proven industrial vision.
-          </p>
-        </motion.div>
+        <SectionHeaderGroup className="max-w-[740px] mb-16">
+          <SectionHeaderItem>
+            <p className="text-xs font-medium tracking-[0.18em] text-[#7EB0FF] uppercase mb-4">
+              04 · Signal Architecture
+            </p>
+          </SectionHeaderItem>
+          <SectionHeaderItem>
+            <h2 className="font-display text-[clamp(2.1rem,3.8vw,3.35rem)] font-semibold leading-[1.08] tracking-[-0.02em] text-white mb-5">
+              From Seeing to Acting.
+            </h2>
+          </SectionHeaderItem>
+          <SectionHeaderItem>
+            <p className="text-[16px] leading-[1.7] text-white/70">
+              Physical AI connects visual capture, model inference, and physical response into a
+              continuous perception-to-action loop—building outward from proven industrial vision.
+            </p>
+          </SectionHeaderItem>
+        </SectionHeaderGroup>
 
         {/* Animated Connected Data Conduit Header (Desktop) */}
         <div
@@ -164,31 +165,11 @@ export function EvolutionSection() {
                     </svg>
                   )}
 
-                  <span className="absolute bottom-3 left-4 right-4 text-[11px] font-mono text-white/70 truncate">
-                    {stage.visualCaption}
-                  </span>
                 </div>
 
                 {/* Stage Copy */}
                 <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between gap-2 text-xs mb-3">
-                      <span className="font-mono text-[#4285F4] tabular-nums">
-                        {stage.index} — {stage.title}
-                      </span>
-                      <span
-                        className={`text-xs ${
-                          idx === 0
-                            ? 'text-white/85 font-medium'
-                            : idx === 1
-                              ? 'text-[#93C5FD]'
-                              : 'text-white/55'
-                        }`}
-                      >
-                        {stage.status}
-                      </span>
-                    </div>
-
                     <h3 className="font-display text-2xl font-semibold text-white mb-3">
                       {stage.index} — {stage.title}
                     </h3>
